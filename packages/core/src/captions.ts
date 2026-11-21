@@ -1,5 +1,5 @@
 // Pure functions for YouTube captions (timedtext in json3 format).
-// How json3 is read and how endTime is trimmed come from src/lib/captionInjector.tsx in rokrokss/shizue@c2ebc51.
+// How json3 is read and how endTime is trimmed come from src/lib/captionInjector.tsx in rokrokss/shizue-extension@c2ebc51.
 
 export type Caption = {
   startTime: number;

@@ -1,6 +1,6 @@
 // Translates one chunk. Only the lines missing from the response (the model merged two lines, stopped partway, etc.)
 // are requested once more, with the translations so far as context. Lines that still do not come back become empty strings.
-// (Replaces the rokrokss/shizue@c2ebc51 approach of splitting in half and retrying on a line-count mismatch, using numbered lines.)
+// (Replaces the rokrokss/shizue-extension@c2ebc51 approach of splitting in half and retrying on a line-count mismatch, using numbered lines.)
 
 import type { TranslateOptions, TranslationContext, Translator } from './translator.ts';
 

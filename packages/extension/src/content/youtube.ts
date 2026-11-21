@@ -1,6 +1,6 @@
 // Fetches captions from the YouTube page (the only place that touches the DOM and fetch).
 // Catching the player's timedtext request, and pressing the CC button twice to make it send one, come from
-// src/lib/youtube.ts in rokrokss/shizue@c2ebc51.
+// src/lib/youtube.ts in rokrokss/shizue-extension@c2ebc51.
 
 import {
   PLAYER_REPLY_EVENT,

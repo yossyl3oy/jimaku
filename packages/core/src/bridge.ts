@@ -2,7 +2,7 @@
 // Player info can be read directly from the page's #movie_player.getPlayerResponse() (#shorts-player's for a Short),
 // so the watch page HTML (about 2MB) need not be fetched again (TTFT drops by about 700ms).
 // A CustomEvent's detail can't cross worlds as an object, so it is passed as a JSON string.
-// Same approach as src/entrypoints/youtube-player-hook.content.ts in rokrokss/shizue@c2ebc51.
+// Same approach as src/entrypoints/youtube-player-hook.content.ts in rokrokss/shizue-extension@c2ebc51.
 
 import { isTimedtextUrl, type CaptionTrack, type PlayerResponse } from './tracks.ts';
 

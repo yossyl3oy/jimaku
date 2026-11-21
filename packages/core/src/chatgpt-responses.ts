@@ -1,6 +1,6 @@
 // Calls to the Responses API with a ChatGPT plan token (Sign in with ChatGPT), and reading its event stream.
 // https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference
-// (Rewritten from rokrokss/shizue@c2ebc51 src/lib/chatgptResponses.ts.)
+// (Rewritten from rokrokss/shizue-extension@c2ebc51 src/lib/chatgptResponses.ts.)
 
 import { ProviderError } from './errors.ts';
 import type { StreamFn } from './prompt.ts';

@@ -72,7 +72,7 @@ I plan to keep improving security and prompt efficiency: protecting tokens and s
 
 ## Special thanks
 
-Jimaku came together quickly thanks to [Shizue](https://github.com/rokrokss/shizue) by rokrokss. Thank you! I only needed its caption features, so I used its MIT-licensed code to build a small, standalone extension focused on those features. See `NOTICE` for which code came from Shizue.
+Jimaku came together quickly thanks to [Shizue](https://github.com/rokrokss/shizue-extension) by rokrokss. Thank you! I only needed its caption features, so I used its MIT-licensed code to build a small, standalone extension focused on those features. See `NOTICE` for which code came from Shizue.
 
 ## License
 

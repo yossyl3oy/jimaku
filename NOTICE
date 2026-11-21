@@ -1,5 +1,5 @@
-jimaku contains code extracted and rewritten from rokrokss/shizue
-(https://github.com/rokrokss/shizue), commit c2ebc51 (v0.3.17).
+jimaku contains code extracted and rewritten from rokrokss/shizue-extension
+(https://github.com/rokrokss/shizue-extension, formerly rokrokss/shizue), commit c2ebc51 (v0.3.17).
 
 Sources:
 - packages/core/src/captions.ts

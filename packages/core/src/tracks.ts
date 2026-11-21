@@ -1,6 +1,6 @@
 // Pure functions that pick the caption track to translate from the video page info and build the URL to fetch it.
 // The player-info regex, the track choice and the URL building come from
-// src/lib/youtube.ts in rokrokss/shizue@c2ebc51.
+// src/lib/youtube.ts in rokrokss/shizue-extension@c2ebc51.
 
 import { sameLanguage } from './languages.ts';
 

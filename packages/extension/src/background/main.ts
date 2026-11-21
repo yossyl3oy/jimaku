@@ -22,7 +22,7 @@ chrome.runtime.onConnect.addListener((port) => {
 // navigation to the extension's callback page before the browser connects, and the page sends the query string here
 // (callbackRule in the core's browser.ts, which also covers how Chrome and Firefox name the extension's own pages).
 // Only the port may vary between sign-ins. The sign-in in progress is kept in session storage, so a worker that
-// stopped while the user was signing in can still finish it. (Rewritten from rokrokss/shizue@c2ebc51
+// stopped while the user was signing in can still finish it. (Rewritten from rokrokss/shizue-extension@c2ebc51
 // src/services/background/chatgpt.ts.)
 const signIn = async () => {
   const port = 49152 + (crypto.getRandomValues(new Uint16Array(1))[0] % 16384);

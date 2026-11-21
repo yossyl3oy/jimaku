@@ -1,7 +1,7 @@
 // Sign in with ChatGPT (OpenAI's flow for open-source and locally hosted apps), without chrome.* or the DOM.
 // https://developers.openai.com/siwc/token-sharing-open-source/sign-in
 // Storage, fetch and the clock come in from outside, so tests drive it with fakes.
-// (Rewritten from rokrokss/shizue@c2ebc51 src/lib/chatgptAuth.ts.)
+// (Rewritten from rokrokss/shizue-extension@c2ebc51 src/lib/chatgptAuth.ts.)
 //
 // Where things are kept:
 // - local: what is not secret (the host ID, the issued client ID, who signed in). Reusing them on every sign-in
