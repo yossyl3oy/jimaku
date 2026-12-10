@@ -14,7 +14,7 @@
     "icons": "for size in 16 32 48 128; do rsvg-convert -w $size -h $size assets/icon.svg -o packages/extension/public/icons/icon-$size.png; done"
   },
   "devDependencies": {
-    "@types/chrome": "^0.3.9",
+    "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
