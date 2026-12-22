@@ -6,6 +6,8 @@ How jimaku picks the captions, places the translation, decides how far ahead to 
 
 Tracks already in the target language are skipped. Among the remaining tracks, jimaku selects one in this order of preference: human-written captions in the spoken language (the language of YouTube's auto-generated track), human-written English, the auto-generated track, then any other human-written captions. If all caption tracks are in the target language, no translation is shown. The prompt itself stays in Japanese; only the language names in it change.
 
+On a video without captions at all, the 訳 button is dimmed and can't be turned on. jimaku reads that from YouTube's own CC button: a watch page dims its icon (`fill-opacity="0.3"` on the `svg`), and Shorts disable it (`aria-disabled="true"`) and hide it. The button's label isn't used, since on a watch page it says "unavailable" at first for videos with captions too. During an ad the button isn't dimmed, since YouTube's may be showing the ad's captions. A video whose captions are all in the target language isn't dimmed either.
+
 ## Where the translation goes
 
 - Below original: the translation occupies the original position of YouTube's captions, which are shifted up by the height of the translation (a `translate` on YouTube's bottom caption windows, which use `bottom: 2%` and no transform of their own). Turning jimaku off puts them back. A caption window YouTube placed somewhere else (not bottom-anchored) can't be raised that way, so while one is in the lower half, the translation goes over the captions instead.

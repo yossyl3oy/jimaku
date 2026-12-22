@@ -12,6 +12,7 @@ import {
   type PlayerRequest,
 } from '@jimaku/core/bridge.ts';
 import { createCaptionUrls } from '@jimaku/core/caption-urls.ts';
+import { captionsUnavailable } from '@jimaku/core/captions-button.ts';
 import { parseJson3, type Caption } from '@jimaku/core/captions.ts';
 import type { Edge } from '@jimaku/core/layout.ts';
 import { extractPlayerResponse, isTimedtextUrl, type PlayerResponse } from '@jimaku/core/tracks.ts';
@@ -59,6 +60,35 @@ export const PLAYER_VIEWS: Record<VideoView, PlayerView> = {
     edge: 'top',
     floor: 0.1,
   },
+};
+
+// Whether YouTube's CC button says the open video has no captions
+export const hasNoCaptions = (view: PlayerView): boolean => {
+  const captionsButton = document.querySelector(view.captionsButton);
+  return captionsUnavailable({
+    iconOpacity: captionsButton?.querySelector('svg')?.getAttribute('fill-opacity') ?? null,
+    ariaDisabled: captionsButton?.getAttribute('aria-disabled') ?? null,
+    adShowing: document.getElementById(view.player)?.classList.contains('ad-showing') ?? false,
+  });
+};
+
+// Calls onChange when the CC button starts or stops looking unavailable: YouTube updates it as the controls appear, so
+// jimaku's button beside it changes in the same frame. watch(view) can be called again and again; it follows the
+// button when YouTube rebuilds it
+export const createCaptionsButtonWatcher = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  let watched: Element | null = null;
+  return {
+    watch(view: PlayerView) {
+      const captionsButton = document.querySelector(view.captionsButton);
+      if (captionsButton === watched) return;
+      observer.disconnect();
+      watched = captionsButton;
+      if (!captionsButton) return;
+      observer.observe(captionsButton, { subtree: true, childList: true, attributeFilter: ['fill-opacity', 'aria-disabled'] });
+    },
+    stop: () => observer.disconnect(),
+  };
 };
 
 // The player's own timedtext requests carry the pot token and more, so remember the whole URL.

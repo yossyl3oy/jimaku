@@ -99,6 +99,17 @@ export const createToggle = ({ onClick, onApproach, onPress }: ToggleHandlers, c
   return button;
 };
 
+// As faint as YouTube's CC icon for a video without captions (measured)
+const UNAVAILABLE_OPACITY = '0.3';
+
+// Dims the button for a video without captions. It stays a button that can be focused (aria-disabled, not disabled);
+// what its click then does is up to the caller
+const renderUnavailable = (button: HTMLButtonElement, unavailable: boolean) => {
+  button.setAttribute('aria-disabled', String(unavailable));
+  const icon = button.querySelector('svg');
+  if (icon) icon.style.opacity = unavailable ? UNAVAILABLE_OPACITY : '';
+};
+
 // Swaps the icon only when the state or the language changes, since sync runs again and again
 export const renderToggle = (button: HTMLButtonElement, pressed: boolean, language: string, shadow: boolean, size?: number) => {
   const state = String(pressed);
@@ -108,14 +119,17 @@ export const renderToggle = (button: HTMLButtonElement, pressed: boolean, langua
   button.replaceChildren(createIcon(pressed, buttonGlyphOf(language), shadow, size));
 };
 
-// Each sync(pressed, language, slot) call checks the button is in the slot's controls and syncs its pressed state
-// and its character (language is the one translated into). The slot is the watch page's or the Shorts' one.
+export type ToggleState = { pressed: boolean; language: string; unavailable: boolean };
+
+// Each sync(state, slot) call checks the button is in the slot's controls and syncs its pressed state, its character
+// (language is the one translated into) and whether it is dimmed (unavailable: the video has no captions). The slot is
+// the watch page's or the Shorts' one.
 // YouTube sometimes rebuilds the control bar, so put the button back if it's missing.
 export const createToggleButton = (handlers: ToggleHandlers) => {
   let button: HTMLButtonElement | null = null;
 
   return {
-    sync(pressed: boolean, language: string, slot: ButtonSlot) {
+    sync({ pressed, language, unavailable }: ToggleState, slot: ButtonSlot) {
       const before = document.querySelector<HTMLElement>(slot.before);
       if (!before?.parentElement) return;
       if (!button || button.nextElementSibling !== before) {
@@ -124,6 +138,7 @@ export const createToggleButton = (handlers: ToggleHandlers) => {
         before.parentElement.insertBefore(button, before);
       }
       renderToggle(button, pressed, language, slot.shadow);
+      renderUnavailable(button, unavailable);
     },
     remove() {
       button?.remove();

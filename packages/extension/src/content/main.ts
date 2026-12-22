@@ -21,10 +21,12 @@ import { createChatGPTTranslator, extensionAlive, warmUpChatGPT, watchSignIn } f
 import { mountOverlay, SHIFTED_CAPTIONS } from './overlay.ts';
 import { loadTranslations, translationSaver } from './translation-cache.ts';
 import {
+  createCaptionsButtonWatcher,
   fetchCaptions,
   fetchPlayerResponse,
   getPlayerCaptionUrl,
   freshCaptionUrl,
+  hasNoCaptions,
   PLAYER_VIEWS,
   waitWhileAdShowing,
   watchPlayerCaptionRequests,
@@ -234,14 +236,16 @@ const start = async (videoId: string, signal: AbortSignal, onMounted: () => void
 
 const controller = createController(start, { onError: (error) => log('failed to start (will retry)', error) });
 
-// Whether the user's next click on the button turns jimaku on for a video
-const aboutToTurnOn = () => extensionAlive() && page !== null && !controller.isEnabled();
+// Whether the user's next click on the button turns jimaku on for a video (not for one without captions)
+const aboutToTurnOn = () => extensionAlive() && page !== null && !controller.isEnabled() && !hasNoCaptions(currentView());
 let approachedAt = -Infinity;
 
 // Turns jimaku on or off for the video open now (each video opens with it off)
 const button = createToggleButton({
   onClick: () => {
     if (!extensionAlive()) return shutDown();
+    // Without captions there is nothing to turn on (the button is dimmed). Turning it off always works
+    if (!controller.isEnabled() && hasNoCaptions(currentView())) return;
     controller.setEnabled(!controller.isEnabled());
     syncButton();
   },
@@ -257,7 +261,12 @@ const button = createToggleButton({
     if (page && aboutToTurnOn()) headStart.begin(page.videoId);
   },
 });
-const syncButton = () => button.sync(controller.isEnabled(), targetLanguage, currentView().toggle);
+const captionsButtonWatcher = createCaptionsButtonWatcher(() => syncButton());
+const syncButton = () => {
+  const view = currentView();
+  button.sync({ pressed: controller.isEnabled(), language: targetLanguage, unavailable: hasNoCaptions(view) }, view.toggle);
+  captionsButtonWatcher.watch(view);
+};
 
 let buttonTimer: ReturnType<typeof setInterval> | undefined;
 
@@ -265,6 +274,7 @@ let buttonTimer: ReturnType<typeof setInterval> | undefined;
 // It takes its button and captions down instead of showing stale ones, and says to reload the tab.
 const shutDown = () => {
   clearInterval(buttonTimer);
+  captionsButtonWatcher.stop();
   const wasEnabled = controller.isEnabled();
   controller.setEnabled(false);
   headStart.drop();
